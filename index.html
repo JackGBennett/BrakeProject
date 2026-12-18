@@ -1,36 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Java GridsProject</title>
-	<link rel="stylesheet" href="style.css">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>COMM2754 Programming for Digital Media</title>
+	<link rel="stylesheet" href="NonOriginalContent/style.css">
+	<link rel="stylesheet" href="project.css">
 </head>
-  
-  
-  
+
 <body>
 	<header>
-		<a class='logo' href='#top'>GridProject</a>
+		<a class='logo' href='#top'>COMM2754 Programming for Digital Media</a>
 	</header>
 	
+	
 	<main>
-		<section id='ContentGrid'>
-		
-			<iframe src="P5JS.html" title="Embedded website" style="width: 100%; height: 600px; border: 0;" loading="lazy">
-			</iframe>
+	
+		<section class='Container'>
+			<h1>Brake Project</h1>
+			<h2 class='SubTitle'>Assessment 2: Practical</h2>
+			<h3>Student Code: 201938966</h3>
 			
-			<div id='OptionsGrid'>
+			<div class='BtnRow'>
+				<a class='btn' href='#Demo'>Demo</a>
+				<a class='btn' href='#Tell'>Telemetry</a>
+				<a class='btn' href='#Hard'>Hardware</a>
+				<a class='btn' href='#Code'>Code</a>
+				<a class='btn' href='#Log'>Devlog</a>
+				<a class='btn' href='#Ref'>Refrence List</a>
 			</div>
+			
+		</section>		
+		
+		<section class='Container'>
+			<h2 id='Demo'> Demo </h2>
+		
+			<div class='GridContainerType2'>
+			
+				<a href="Videos/ArduinoDemo.mp4" class='CardContainer'>
+					<video width="100%" controls>
+					<source src="Videos/ArduinoDemo.mp4" type="video/mp4">
+					</video>
+					<h3 class='CardTitle'> Video demo of ardunios connected</h3>
+				</a>
+				
+				<a href="Videos/ArduinoSerial.mp4" class='CardContainer'>
+					<video width="100%" controls>
+					<source src="Videos/ArduinoSerial.mp4" type="video/mp4">
+					</video>
+					<h3 class='CardTitle'> Serial output of arudinos connected</h3>
+				</a>
+				
+			</div>
+			
 		</section>
 		
-		<section id='ContentEditor'>
+		<section class='Container'>
+			<h2 id='Tell'> Telemetry</h2>
 		
-		</section>
-	</main>
+			<div class='GridContainerType1'>
+			
+				<a href="Telemetry1.html" class='CardContainer'>
+					<iframe
+					src="Telemetry1.html"
+					title="Embedded widget"
+					width="100%"
+					height="400"
+					loading="lazy"
+					scrolling="no"
+					></iframe>
+					<h3 class='CardTitle'>Dialogue Class Blueprint</h3>
+				</a>
+				
+				<a href="Img/2.5DArea_2.png" class='CardContainer'>
+					<img src="Img/2.5DArea_2.png"/>
+					<h3 class='CardTitle'> 2.5D Area Screenshot </h3>
+				</a>					
+		
+				<a href="Img/2.5DArea_5.png" class='CardContainer'>
+					<img src="Img/2.5DArea_5.png"/>
+					<h3 class='CardTitle'> UE5 Editor View </h3>
+				</a>	
+		
+			</div>
+		
+			
+		</section>			
+		<section class='Container'>
+			<h2 id='Hard'> Hardware </h2>
+		
+			<div class='GridContainer'>
+			
+				<a href="Imgs/Arduino1.jpg" class='CardContainer'>
+					<img src="Imgs/Arduino1.jpg"/>
+					<h3 class='CardTitle'>Brake Lever Side Arduino</h3>
+				</a>
+				
+				<a href="Imgs/Arduino2.jpg" class='CardContainer'>
+					<img src="Imgs/Arduino2.jpg"/>
+					<h3 class='CardTitle'>Caliper / Rotor Side Arduino</h3>
+				</a>
+				
+				<a href="Imgs/ArduinoBoth.jpg" class='CardContainer'>
+					<img src="Imgs/ArduinoBoth.jpg"/>
+					<h3 class='CardTitle'>Both Ardiunos</h3>
+				</a>
+				
+				<a href="Imgs/Map.png" class='CardContainer'>
+					<img src="Imgs/Map.png"/>
+					<h3 class='CardTitle'>Circuit diagram</h3>
+				</a>
+				
+				<a href="Imgs/TinkerCad.png" class='CardContainer'>
+					<img src="Imgs/TinkerCad.png"/>
+					<h3 class='CardTitle'>Circuit diagram</h3>
+				</a>
+			
+				
+			</div>
+		
+			
+		</section>			 
+		<section class='Container'>
+			<h2 id='Code'>Code</h2>
+		
+			<div class='GridContainer'>
+				<a href="Arduino1Code.html" class='CardContainer'>
+					<iframe
+					src="Arduino1Code.html"
+					title="Embedded widget"
+					width="100%"
+					height="400"
+					loading="lazy"
+					></iframe>
+					<h3 class='CardTitle'>Dialogue Class Blueprint</h3>
+				</a>
+				
+				<a href="Arduino2Code.html" class='CardContainer'>
+					<iframe
+					src="Arduino2Code.html"
+					title="Embedded widget"
+					width="100%"
+					height="400"
+					loading="lazy"
+					></iframe>
+					<h3 class='CardTitle'>Dialogue Class Blueprint</h3>
+				</a>
+			</div>
 
+		</section>			
+		<section class='Container'>
+			<h2 id='Log'>Devlog</h2>
+			
+		</section>
+		
+		<section class='Container'>
+			<h2 id='Ref'>Refrence List</h2>
+			
+		</section>
+		
+		
+		
+	</main>
+	
+	<footer>
+	</footer>
 </body>
-  
-  
-  
+
+
+
+
+
 </html>

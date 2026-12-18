@@ -1,0 +1,313 @@
+/* Global  CSS */
+
+html {
+	scroll-behavior: smooth;
+	overflow-y: scroll;
+}
+
+body {
+	margin: 0;
+    padding: 0;
+	background-color: white;
+}
+
+header {
+	opacity: 1;
+	background-Color:white;
+	display: flex;
+	padding: 5px;
+	justify-content: space-between;
+	align-items: center;
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	padding: 0.5rem 5rem 0.5rem 5rem;
+	border-bottom: 2px solid black;
+}
+
+a {
+	color: white;
+	border: 2px solid black;
+	padding: 10px;
+	transition: 0.3s;
+}
+
+a:hover {
+	background-color: black;
+	color: white;	
+	border-bottom:  2px solid grey;
+	border-left:  2px solid grey;
+}
+
+
+section {
+	padding: 0.5rem 5rem 0.5rem 5rem;	
+}
+
+footer {
+	Color: white;
+	background-color: black;
+	background-image: linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+	background-size: 24px 24px;
+	padding: 5rem;	
+	padding-top: 2.5rem;
+	padding-bottom: 2.5rem;
+	border-bottom: 2px solid black;
+}
+
+/* button CSS */
+
+.btn {
+	display: inline-block; 
+    border: 2px solid black;
+    padding: 10px;
+    transition: 0.3s;
+	margin-top: 24px;
+}
+
+
+
+/* Text  CSS */
+
+h1{
+	font-family: 'Courier New', Courier, monospace;
+	font-size: 12rem;  
+	line-height: 0.75;  
+	margin: 0;
+	text-transform: uppercase;
+	
+}
+
+h2{
+	font-family: 'Courier New', Courier, monospace;
+	font-size: 4rem;  
+	line-height: 0.75;  
+	margin: 0;
+	text-transform: uppercase;
+	
+}
+
+h3, p, nav, form, a{
+	font-family: 'Verdana', sans-serif;
+	list-style: none;
+	font-size: 1.5rem;  
+	font-weight: 400;
+	line-height: 2;  
+	text-decoration: none;
+}
+
+.Outline {
+	display: inline-block;
+	background-color: black;
+	padding: 5px;
+	color: white;
+}
+
+/* Nav CSS */
+
+a {
+	color: black;
+}
+
+.nav li{
+	list-style-type: none;
+	text-decoration: none;
+	padding: 8px 12px;
+}
+
+.nav{
+	display: flex;
+	margin: 0;
+
+}
+
+.logo {
+	background-color: black;
+	padding: 0px 10px 0px 10px;
+	color: white;
+	transition: 0.3s;
+}
+
+.logo:hover {
+	border-bottom:  6px solid grey;
+	border-left:  6px solid grey;
+	background-color: white;
+	color: black;
+}
+
+/* HERO CSS */
+
+#Hero {
+	background-color: #ffffff;
+	background-image: linear-gradient(to right, rgba(148, 163, 184, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+	background-size: 24px 24px;
+	padding-top: 15rem;
+	padding-bottom: 15rem;
+	border-bottom: 2px solid black;
+}
+
+.line {
+	display: inline-block;
+	white-space: nowrap;
+	overflow: hidden; 
+	border-right: 3px solid #000;
+	padding-left: 2ch;
+	width: 0; 
+	animation: 
+		typing 0.8s steps(6) 1s forwards,
+		blink 0.5s step-end infinite;
+}
+
+.SubTitle {
+	border-top: 2px solid black;
+	max-width: 950px;
+}
+
+@keyframes typing { 
+	from { width: 0; border-right-color: #000; } 
+	to { width: 6ch; border-right-color: transparent; }
+}
+
+/* Container CSS */
+
+.Container {
+	background-color: #ffffff;
+	background-image: linear-gradient(to right, rgba(148, 163, 184, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+	background-size: 24px 24px;
+	padding-top: 5rem;
+	padding-bottom: 5rem;
+	border-bottom: 2px solid black;
+}
+/* Work Grid Container CSS */
+
+.GridContainer {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	padding-top: 2.5rem;
+	gap: 15px;
+}
+
+.CardContainer {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	background-color: white;
+	border: 2px solid black;
+	padding: 10px;
+	transition: 0.3s;
+}
+
+.CardContainer:Hover {
+	background-color: black;
+	color: white;	
+	border-bottom:  2px solid grey;
+	border-left:  2px solid grey;
+}
+
+.CardContainer:hover .CardTitle {
+	border-bottom: 2px solid white;
+}
+
+
+.CardTitle {
+	margin-top:0;
+	margin-bottom:0;
+	border-bottom: 2px solid black;
+	padding-bottom: 0.5rem;
+	transition: 0.3s;
+}
+
+.CardText {
+	margin:0;
+	padding-top: 0.5rem;
+}
+
+#SingleCard {
+	margin-bottom: 40px;
+}
+
+img {
+	width:100%;
+	background: url(https://dummyimage.com/100/fff/0011ff.png&text=Image+Not+Found) no-repeat scroll 0 0;
+}
+
+
+/* AboutContainer CSS */
+
+.ImgContainer {
+	border: 2px solid black;
+	padding: 10px;
+	margin-top: 2.5rem;
+	margin-bottom: 2.5rem;
+}
+
+#AboutImg {
+    width: 800px;
+    height: auto;	
+}
+
+.BtnRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Mobile CSS */
+
+@media (max-width: 1100px) {
+	section {
+		padding: 0rem 2rem 0rem 2rem;
+		text-align: center;
+		justify-content: center;
+	}
+	
+	header {
+		display:inline-block;
+		text-align: center;
+		padding: 0;
+		width: 100%;
+	}
+	
+	h1{
+		font-size: 5rem;  
+	}
+	
+	h2{
+		font-size: 3rem;   
+	}
+	
+	.logo {
+		display: inline-block;
+	}
+	
+	
+	.line {
+		padding-left: 0;
+	}
+	
+	.nav {
+		padding: 0;
+		justify-content: center;
+	}
+	
+	
+	#GridContainer {
+		display: grid;
+		grid-template-columns: repeat(1, 1fr);
+		padding-top: 2.5rem;
+		gap: 15px;
+	}
+	
+	.ImgContainer {
+		margin-bottom: 2.5rem;
+	}
+	
+	#AboutImg {
+		width: auto;
+		height: auto;	
+	}
+	
+	.BtnRow {
+		justify-content:center;
+	}
+}

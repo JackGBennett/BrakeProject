@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Jack Bennetts Portfolio</title>
+	<link rel="stylesheet" href="NonOriginalContent/style.css">
+	<link rel="stylesheet" href="project.css">
+</head>
+
+<body>
+	<header>
+		<a class='logo' href='#top'>Arduino 2.ino</a>
+	</header>
+	
+	<main>
+	<section class='Container'>
+	<p class='LeftAlign'>
+#include &lt;Wire.h&gt<br>
+#include &lt;Servo.h&gt<br>
+<br>
+const int wheelPotPin = A0; // Wheel speed potentiometer on Arduino #2<br>
+const float MaxRPM = 300.0;<br>
+<br>
+volatile byte BreakValue = 0; // Received from Arduino #1 (0 to 100)<br>
+float TargetRPM = 0.0;        // Current wheel RPM<br>
+float BikeRPM = 0.0;          // Simulated actual speed of the bicycle<br>
+int finalBrake = 0;           // Final 0-100% sent to servo<br>
+bool absPulseState = false;   // Toggles servo back and forth during ABS<br>
+bool absActive = false;       // Flag indicating whether ABS pulsing is active<br>
+<br>
+Servo myServo;<br>
+<br>
+void setup() {<br>
+  Serial.begin(115200);<br>
+  Wire.begin(8);                <br>
+  Wire.onReceive(receiveEvent); // Triggered when Arduino #1 sends BreakValue<br>
+<br>
+  myServo.attach(8);<br>
+  myServo.write(0);             <br>
+<br>
+  Serial.println("time_ms,bike_rpm,wheel_rpm,slip,lever_pct,servo_brake_pct,abs_active");<br>
+}<br>
+<br>
+void loop() {<br>
+  delay(60); <br>
+<br>
+  noInterrupts();<br>
+  byte leverInput = BreakValue;<br>
+  interrupts();<br>
+<br>
+  int potValue = analogRead(wheelPotPin);<br>
+  TargetRPM = ((float)potValue * MaxRPM) / 1023.0;<br>
+<br>
+  if (TargetRPM > BikeRPM) {<br>
+    BikeRPM = TargetRPM; <br>
+  } else {<br>
+    BikeRPM -= 3.0;      <br>
+    if (BikeRPM < 0.0) BikeRPM = 0.0;<br>
+  }<br>
+<br>
+  float slip = 0.0;<br>
+  if (BikeRPM > 20.0) {  <br>
+    slip = (BikeRPM - TargetRPM) / BikeRPM;<br>
+  }<br>
+<br>
+  if (leverInput > 25 && slip > 0.30) {<br>
+    absPulseState = !absPulseState; <br>
+    absActive = true;<br>
+<br>
+    if (absPulseState) {<br>
+      finalBrake = 15;         <br>
+    } else {<br>
+      finalBrake = leverInput; <br>
+    }<br>
+  } else {<br>
+<br>
+    finalBrake = leverInput;<br>
+    absPulseState = false;<br>
+    absActive = false;<br>
+  }<br>
+<br>
+  int servoAngle = (finalBrake * 180) / 100;<br>
+  myServo.write(servoAngle);<br>
+<br>
+  Serial.print(millis());<br>
+  Serial.print(',');<br>
+  Serial.print(BikeRPM, 2);<br>
+  Serial.print(',');<br>
+  Serial.print(TargetRPM, 2);<br>
+  Serial.print(',');<br>
+  Serial.print(slip, 3);<br>
+  Serial.print(',');<br>
+  Serial.print(leverInput);<br>
+  Serial.print(',');<br>
+  Serial.print(finalBrake);<br>
+  Serial.print(',');<br>
+  Serial.println(absActive ? 1 : 0);<br>
+}<br>
+<br>
+void receiveEvent(int howMany) {<br>
+  while (Wire.available() > 0) {<br>
+    BreakValue = Wire.read(); <br>
+  }<br>
+}<br>
+
+	</p>
+	</section>
+	</main>
+	
+</body>
+
+
+
+</html>

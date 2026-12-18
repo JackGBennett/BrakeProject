@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Jack Bennetts Portfolio</title>
+	<link rel="stylesheet" href="NonOriginalContent/style.css">
+	<link rel="stylesheet" href="project.css">
+</head>
+
+<body>
+	<header>
+		<a class='logo' href='#top'>Arduino 1.ino</a>
+	</header>
+	
+	<main>
+	<section class='Container'>
+	<p class='LeftAlign'>
+	#include &lt;Wire.h&gt; <br>
+	<br>
+	int analogPin = A0; <br>
+	int val = 0;	<br>
+	<br>
+	void setup() {<br>
+	  Serial.begin(9600); <br> 
+	  Wire.begin();<br>
+	}<br>
+	<br>
+	void loop() {<br>
+	  int raw = analogRead(analogPin);<br>  
+	  val = map(raw, 0, 1023, 0, 100);<br> 
+	 <br>
+	  Wire.beginTransmission(8); <br>
+	  Wire.write(val);   <br>      
+	  Wire.endTransmission();<br>
+	  Serial.print(val);<br>
+	  delay(200);<br>
+	}<br>
+	</p>
+	</section>
+	</main>
+	
+</body>
+
+
+
+</html>
