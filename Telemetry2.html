@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ABS Test</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 10px; background: #fff; font-family: monospace; }
+    .top { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; }
+    .frame { border: 2px solid #000; padding: 10px; background: #fff; }
+    canvas { display: block; width: 100%; height: 340px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <strong>ABS TEST</strong>
+    <span id="status">Loading...</span>
+  </div>
+  <div class="frame"><canvas id="chart"></canvas></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const CSV_FILE = "CSV/Still.csv";
+    let chart = null;
+
+    function parseRows(text) {
+      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (lines.length < 2) return [];
+      const sep = lines[0].includes("\t") ? "\t" : ",";
+      const headers = lines[0].split(sep).map((h) => h.trim());
+      const i = (name) => headers.indexOf(name);
+      const num = (parts, idx) => {
+        if (idx < 0 || idx >= parts.length) return null;
+        const n = Number(parts[idx].trim());
+        return Number.isFinite(n) ? n : null;
+      };
+      return lines.slice(1).map((line) => {
+        const p = line.split(sep);
+        return {
+          t: num(p, i("time_ms")) ?? p[i("time_ms")]?.trim() ?? "",
+          bike: num(p, i("bike_rpm")),
+          wheel: num(p, i("wheel_rpm")),
+          lever: num(p, i("lever_pct")),
+          servo: num(p, i("servo_brake_pct")),
+        };
+      });
+    }
+
+    function draw(rows) {
+      const ctx = document.getElementById("chart").getContext("2d");
+      if (chart) chart.destroy();
+      chart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: rows.map((r) => r.t),
+          datasets: [
+            { label: "bike_rpm", data: rows.map((r) => r.bike), yAxisID: "yRpm", borderColor: "#000", borderWidth: 2, pointRadius: 0, tension: 0.15 },
+            { label: "wheel_rpm", data: rows.map((r) => r.wheel), yAxisID: "yRpm", borderColor: "#0057ff", borderWidth: 2, pointRadius: 0, tension: 0.15 },
+            { label: "lever_pct", data: rows.map((r) => r.lever), yAxisID: "yPct", borderColor: "#666", borderWidth: 2, borderDash: [6, 4], pointRadius: 0 },
+            { label: "servo_brake_pct", data: rows.map((r) => r.servo), yAxisID: "yPct", borderColor: "#d92b2b", borderWidth: 2, pointRadius: 0, stepped: true },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          interaction: { mode: "index", intersect: false },
+          scales: {
+            x: { title: { display: true, text: "time_ms" }, grid: { color: "rgba(0,0,0,0.12)" } },
+            yRpm: { type: "linear", position: "left", beginAtZero: true, title: { display: true, text: "RPM" }, grid: { color: "rgba(0,0,0,0.12)" } },
+            yPct: { type: "linear", position: "right", min: 0, max: 100, title: { display: true, text: "%" }, grid: { drawOnChartArea: false } },
+          },
+        },
+      });
+    }
+
+    (async () => {
+      const status = document.getElementById("status");
+      try {
+        const res = await fetch(CSV_FILE);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rows = parseRows(await res.text());
+        draw(rows);
+        status.textContent = `${CSV_FILE} (${rows.length} rows)`;
+      } catch (err) {
+        status.textContent = `Fetch blocked/failed (${err.message})`;
+      }
+    })();
+  </script>
+</body>
+</html>
